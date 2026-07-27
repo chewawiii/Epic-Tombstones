@@ -4,8 +4,6 @@
 # Permitir las carpetas
 !/EpicTombstones BP/
 !/EpicTombstones RP/
-!/BetterTombs BP/
-!/BetterTombs RP/
 
 # Permitir archivos
 !/.gitignore

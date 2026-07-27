@@ -1,0 +1,46 @@
+## v1.0 - Better Tombs
+
+### New
+
+- Dying with items or experience creates a tomb that keeps everything you were carrying.
+- Two tombstone models, picked at random.
+- Intruder protection: only the owner can open the tomb for a configurable time (up to 15 min).
+- Curse for anyone who tries to open a protected tomb: mobs spawn and they get a negative effect. Configurable level (off, easy, normal, hard, extreme), entity (zombie, husk, skeleton, vex) and effect (slowness, weakness, blindness, darkness, poison, nausea).
+- Tomb limit per player (1 to 8, or unlimited). Going over it removes the oldest tomb.
+- Soul Fragment: on death you may get a recovery compass with your tomb's coordinates that teleports you to it. The chance depends on your level and consumes levels.
+- Optional teleport confirmation and optional effects.
+- Optional announcement of death coordinates to all players.
+- Operators can optionally bypass protection.
+- Settings menu with `/tombs:settings`: system settings (operators), personal settings and changelog.
+- Dying in the End void generates an end stone platform under the tomb.
+- Languages: es_ES, es_MX, en_US and en_GB.
+
+## v1.1 - Epic Tombstones
+
+### New
+
+- Locator Bar support: your tomb shows up as a waypoint with a skull icon.
+- Action bar HUD showing the distance to your tomb and the remaining protection time (it also tells you if it is in another dimension or no longer protected).
+- New settings menu, rebuilt as a single form with sections (system, personal and news). It now opens with `/ets:settings`.
+- New settings: toggle protection, toggle the curse, show the HUD and show the tomb on the locator bar.
+- Soul Remnant is now its own item (`et:soul_remnant`) with its own texture, instead of the recovery compass. If the tomb no longer exists, it is consumed and you get a message.
+- Message when the intruder curse is triggered.
+
+### Changed
+
+- The project goes from BetterTombs to **Epic Tombstones**, with a new logo.
+- Tombs now only pick up the items of the player who died, not those of other players nearby.
+- Better effects and sounds when you die and when you recover a tomb (soul circle).
+- When you recover a tomb, the items go to you.
+- New defaults: unlimited tombs and 10 minutes of protection.
+- Setting ranges: max tombs from 2 to 10 and protection duration from 5 to 20 minutes.
+- The curse is now turned off with its toggle instead of the "None" level.
+- General code cleanup; it should also fix the tomb creation bug.
+
+### Removed
+
+- The personal settings for teleport confirmation and showing effects.
+
+### Important
+
+- Tombs from v1.0.0 are not compatible: the way they are stored changed.
