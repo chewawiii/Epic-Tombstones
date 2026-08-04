@@ -1,7 +1,9 @@
 {
+	"resource_pack_name": "epic_tombstones",
+	"texture_name": "atlas.items",
 	"texture_data": {
-		"soul_remnant": {
-			"textures": "textures/items/soul_rune.png"
+		"soul_pearl": {
+			"textures": "textures/items/soul_pearl.png"
 		}
 	}
 }

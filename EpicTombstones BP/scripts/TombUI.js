@@ -54,12 +54,12 @@ function tombsForm(player) {
 	sectionOptions.push({ label: translate("form.section.player"), value: operator ? 1 : 0 });
 	sectionOptions.push({ label: translate("form.section.changelog"), value: operator ? 2 : 1 });
 
-	const defaultSection = operator ? 1 : 0;
+	const defaultSection = operator ? 2 : 1;
 	const activeSection = numberValue(defaultSection);
 
 	const systemOpen = booleanValue(false);
-	const playerOpen = booleanValue(true);
-	const changelogOpen = booleanValue(false);
+	const playerOpen = booleanValue(false);
+	const changelogOpen = booleanValue(true);
 
 	activeSection.subscribe((v) => {
 		systemOpen.setData(operator && v === 0);

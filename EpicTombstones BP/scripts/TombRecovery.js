@@ -51,16 +51,21 @@ function recoveryEvent(event) {
 			const entities = block.dimension.getEntities({
 				location: block.location,
 				maxDistance: 2,
+				excludeTypes: ["minecraft:item", "minecraft:player"],
 			});
 			for (const entity of entities) {
-				if (entity.typeId !== "minecraft:item" && entity.typeId !== "minecraft:player") {
-					entity.remove();
-					continue;
-				}
-				entity.teleport(player.location);
+				entity.remove();
+			}
+			const itemEntities = block.dimension.getEntities({
+				location: block.location,
+				maxDistance: 2,
+				type: "minecraft:item",
+			});
+			for (const entity of itemEntities) {
+				const newItem = removeLore(entity, tomb.ownerName);
+				newItem.teleport(player.location);
 			}
 		}
-		removeLore(player, tomb.ownerName);
 		recoverXp(player, tomb.savedXp);
 		soulRecoverEffect(player.dimension, block.location);
 		TombManager.deleteTomb(manager.tombId);
@@ -117,35 +122,19 @@ function applyIntruderCurse(player, location, config) {
  * @param {import("@minecraft/server").Entity} itemEntity
  * @param {*} playerName
  */
-function removeLore(player, ownerName) {
-	const remove = function (item, ownerName) {
-		const lore = item?.getLore();
-		const newLore = lore.filter((line) => !line.includes(ownerName));
-		item.setLore(newLore);
-		return item;
-	};
-	system.runTimeout(() => {
-		const inventory = player.getComponent("inventory").container;
-		for (let i = 0; i < inventory.size; i++) {
-			const item = inventory.getItem(i);
-			if (!item) continue;
-			inventory.setItem(i, remove(item, ownerName));
-		}
+function removeLore(itemEntity, ownerName) {
+	const itemComponent = itemEntity.getComponent("item");
+	if (!itemComponent) return;
 
-		const equippable = player.getComponent("equippable");
-		const armorSlots = [
-			EquipmentSlot.Chest,
-			EquipmentSlot.Feet,
-			EquipmentSlot.Head,
-			EquipmentSlot.Legs,
-			EquipmentSlot.Offhand,
-		];
-		for (const slot of armorSlots) {
-			const item = equippable.getEquipment(slot);
-			if (!item) continue;
-			equippable.setEquipment(slot, remove(item, ownerName));
-		}
-	}, 20);
+	const itemStack = itemComponent.itemStack;
+	const newLore = itemStack.getLore().filter((lore) => !lore.includes(ownerName));
+	itemStack.setLore(newLore);
+
+	const location = itemEntity.location;
+	const dimension = itemEntity.dimension;
+
+	itemEntity.remove();
+	return dimension.spawnItem(itemStack, location);
 }
 
 function soulRecoverEffect(dimension, location) {

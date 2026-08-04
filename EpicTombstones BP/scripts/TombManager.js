@@ -45,7 +45,7 @@ export class TombManager {
 			JSON.stringify({
 				structureId: hasItems ? this.tombId : undefined,
 				ownerName: this.player.name,
-				savedXp: this.player.getTotalXp(),
+				savedXp: this.player.getTotalXp() + 1,
 				protectEnd: protection,
 			}),
 		);

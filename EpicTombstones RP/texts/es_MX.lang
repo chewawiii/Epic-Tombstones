@@ -1,12 +1,13 @@
 ## Bloques
 tile.tombs:tombstone_1.name=Lápida
 tile.tombs:tombstone_2.name=Lápida
+item.et:soul_pearl=Perla del alma
 
 ## Mensajes
 message.initialSpawn=§bUsa §d/ets:settings §bpara configurar Epic Tombstones.
 message.player.death=§7Tu alma quedó sellada en §c%2$s§7: §c%1$s§7.
 message.system.death=§7Ha caído en §c%2$s§7: §c%1$s§7.
-message.teleporting=§eEl fragmento de alma te transporta de vuelta...
+message.teleporting=§eLa perla del alma te transporta de vuelta...
 message.tomb.protected=§cEsta tumba está sellada. Se abrirá en §f%1$s §cminutos.
 message.tomb.cursed=§5Una presencia maldita despierta a tu alrededor...
 message.settings.saved=§aAjustes guardados.
@@ -57,7 +58,7 @@ form.effect.poison=Veneno
 form.effect.nausea=Náusea
 
 ## Form - Personal
-form.itemChance.dropdown=Probabilidad del fragmento de alma
+form.itemChance.dropdown=Probabilidad de perla del alma
 form.itemChance.none=Desactivado
 form.itemChance.low=Baja
 form.itemChance.medium=Media
@@ -66,4 +67,4 @@ form.hud.toggle=Mostrar HUD de tumba
 form.locatorbar.toggle=Mostrar en la barra de localización
 
 ## Form - Changelog
-form.changelog.label=§l§6Cambios v1.1.0§r\n\n§a§lNuevo§r\n§7- Nuevo menu de ajustes, reconstruido sobre la nueva interfaz\n§7- Soporte para Locator Bar: tu tumba ahora aparece como punto de referencia\n§7- Nuevo HUD que muestra la distancia a tu tumba y el tiempo de proteccion restante\n\n§d§lVisual§r\n§7- Nuevo logo\n§7- Mejores efectos al morir y al recuperar la tumba\n\n§b§lMejoras y arreglos§r\n§7- Cambio de nombre de BetterTombs a Epic Tombstones\n§7- Las tumbas ahora recogen correctamente los items de cada jugador\n§7- Limpieza general de codigo, deberia tambien arreglar el bug de creacion de tumbas
+form.changelog.label=§l§6Cambios v1.1.1 (Arreglos)§r\n\n§b§lArreglos§r\n§7- Se arreglo el lore de los items que no se limpiaba bien al recuperar la tumba\n§7- Se arreglo un item sin nombre, ahora se llama Perla del Alma\n§7- Se corrigio la formula de costo en niveles de la Perla del Alma:\n§7  Nvl 60 -> 100% = -15 nvl\n§7  Nvl 50 -> 100% = -25 nvl\n§7  Nvl 40 -> 100% = -36 nvl

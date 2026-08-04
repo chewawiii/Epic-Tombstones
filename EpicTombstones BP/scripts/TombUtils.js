@@ -3,7 +3,7 @@ import { TombManager } from "./TombManager.js";
 import { translate } from "./TombIndex.js";
 
 /** @type {import("@minecraft/server").ItemCustomComponent} */
-const soulRune = {
+const soulPearl = {
 	onUse({ itemStack, source: player }) {
 		if (itemStack.nameTag === undefined) return;
 		const memberConfig = TombManager.getPlayerConfig(player);
@@ -37,7 +37,7 @@ const soulRune = {
 	},
 };
 system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
-	itemComponentRegistry.registerCustomComponent("et:soul_remnant", soulRune);
+	itemComponentRegistry.registerCustomComponent("et:soul_pearl", soulPearl);
 });
 
 system.runInterval(() => {

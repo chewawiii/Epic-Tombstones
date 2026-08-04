@@ -2,15 +2,15 @@
 	"format_version": "1.26.30",
 	"minecraft:item": {
 		"description": {
-			"identifier": "et:soul_remnant",
+			"identifier": "et:soul_pearl",
 			"menu_category": {
 				"category": "items"
 			}
 		},
 		"components": {
-			"minecraft:icon": "soul_remnant",
+			"minecraft:icon": "soul_pearl",
 			"minecraft:max_stack_size": 1,
-			"et:soul_remnant": {}
+			"et:soul_pearl": {}
 		}
 	}
 }

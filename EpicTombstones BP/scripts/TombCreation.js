@@ -88,11 +88,17 @@ world.afterEvents.entityDie.subscribe(({ deadEntity: player, damageSource }) => 
 
 		const playerConfig = TombManager.getPlayerConfig(player);
 		const itemChanceRate = Math.max(ITEM_RATE.indexOf(playerConfig.itemChanceRate), 0);
-		const chance = Math.min(itemChanceRate * player.level, 100);
 
-		if (Math.random() * 100 < chance) {
-			player.addLevels(-Math.floor(chance / 3));
-			giveItem(player, location);
+		if (itemChanceRate > 0) {
+			const LEVEL_THRESHOLD = [null, 60, 50, 40];
+			const COST_PERCENT = [null, 0.25, 0.5, 0.9];
+
+			const chance = Math.min((player.level / LEVEL_THRESHOLD[itemChanceRate]) * 100, 100);
+			if (Math.random() * 100 < chance) {
+				const cost = Math.floor(player.level * COST_PERCENT[itemChanceRate]);
+				player.addLevels(-cost);
+				giveItem(player, location);
+			}
 		}
 
 		manager.registerTomb(hasItems);
@@ -247,7 +253,7 @@ function giveItem(player, location) {
 	const dimName = player.dimension.id.split(":")[1];
 	const color = dimName === "overworld" ? "§a" : dimName === "nether" ? "§c" : "§d";
 
-	const itemStack = new ItemStack("et:soul_remnant", 1);
+	const itemStack = new ItemStack("et:soul_pearl", 1);
 	itemStack.nameTag = `${color}${player.name}'s Teleport Item§7\n${dimName}: ${location.x}, ${location.y}, ${location.z}`;
 
 	const inventory = player.getComponent("inventory").container;

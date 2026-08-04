@@ -44,3 +44,25 @@
 ### Important
 
 - Tombs from v1.0.0 are not compatible: the way they are stored changed.
+
+## v1.1.1 - Bug Fixes
+
+### Changed
+
+- The Soul Remnant (`et:soul_remnant`) is now the **Soul Pearl** (`et:soul_pearl`), with a new texture.
+- Pearl chance and cost reworked. The chance rises with your level until it hits 100% at a reference level, and the cost is a percentage of your level:
+   - Low: 100% chance at level 60, costs 25% of your level (level 60 = -15).
+   - Medium: 100% at level 50, costs 50% (level 50 = -25).
+   - High: 100% at level 40, costs 90% (level 40 = -36).
+- The `/ets:settings` menu now opens straight on the news section.
+
+### Fixed
+
+- The owner-name lore is now cleaned up correctly when you recover a tomb: it is removed from the items that come out of the structure, not from your inventory afterwards.
+- The item no longer shows up unnamed: it is now called **Soul Pearl**.
+- Mobs and other entities next to the tomb are removed without touching items or players.
+- 1 extra experience point is saved in the tomb.
+
+### Important
+
+- Soul Remnants from v1.1.0 stop existing because the item id changed.
