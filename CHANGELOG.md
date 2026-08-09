@@ -77,3 +77,16 @@
 ### Changed
 
 - The license goes from MIT to **Creative Commons Attribution 4.0 (CC BY 4.0)**.
+
+## v1.1.3 - Tomb Management
+
+### New
+
+- New section in `/ets:settings`, operators only: **Tombs**. It lists every saved tomb in the world (owner, dimension and coordinates).
+- Picking a tomb shows its data (owner, location, saved XP, whether it has items and remaining protection time) and lets the operator **teleport** to it or **open** it.
+- Console log when a tomb is created, when it is recovered and when an operator opens another player's tomb.
+
+### Changed
+
+- The "Settings saved" message was removed when closing the menu.
+- Cleanup of the tomb recovery code.
