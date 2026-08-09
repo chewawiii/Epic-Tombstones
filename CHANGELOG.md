@@ -66,3 +66,14 @@
 ### Important
 
 - Soul Remnants from v1.1.0 stop existing because the item id changed.
+
+## v1.1.2 - Bug Fixes
+
+### Fixed
+
+- Fixed a bug where, after taking damage without dying, the lore with your name stayed stuck on your items permanently and broke their stacking. It is now cleaned up 1 second after the hit.
+- Item marking on damage no longer depends on remaining health or the totem, so it also doesn't fail when dying with a totem or when a hit takes your health down at once.
+
+### Changed
+
+- The license goes from MIT to **Creative Commons Attribution 4.0 (CC BY 4.0)**.
