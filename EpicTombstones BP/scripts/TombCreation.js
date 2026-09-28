@@ -114,6 +114,11 @@ world.afterEvents.entityDie.subscribe(({ deadEntity: player, damageSource }) => 
 		manager.registerTomb(hasItems);
 		placeTombstone(dimension, location, damageSource.cause);
 
+		console.log(
+			`[Epic-Tombstones] Tomb created for ${player.name}, at ${location.x}, ${location.y}, ${location.z}, in ${dimension.id}` +
+				`${hasItems ? ", structureId: " + manager.tombId : ""}`,
+		);
+
 		const coords = `${location.x}, ${location.y}, ${location.z}`;
 		const dimName = `${dimension.id.split(":")[1]}`;
 		player.sendMessage(translate("message.player.death", [coords, dimName]));

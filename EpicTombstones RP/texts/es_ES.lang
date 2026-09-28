@@ -67,4 +67,4 @@ form.hud.toggle=Mostrar HUD de tumba
 form.locatorbar.toggle=Mostrar en la barra de localización
 
 ## Form - Changelog
-form.changelog.label=§l§6Cambios v1.1.2 (Arreglos)§r\n\n§b§lArreglos§r\n§7- Se arreglo un bug donde al recibir dano sin morir, el lore se quedaba pegado permanentemente en los items, arruinando su capacidad de apilarse.
+form.changelog.label=§l§6Cambios v1.1.3§r\n\n§l§bNuevo§r\n§7- Se agregó un nuevo menú al comando /ets:settings.\n§7- Los operadores ahora pueden ver y administrar todas las tumbas guardadas desde este menú.\n§7- Esta nueva sección es exclusiva para operadores.
