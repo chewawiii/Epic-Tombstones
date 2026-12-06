@@ -1,69 +1,186 @@
-## Blocks
-tile.tombs:tombstone_1.name=Tombstone
-tile.tombs:tombstone_2.name=Tombstone
+## Pack
+pack.name=Epic Tombstones v2.0 - Resource Pack
+pack.description=Die in peace, your tomb keeps your stuff and your experience until you come back, anyone who wants to steal them has to face the curse, by SquaredCreations x DungeonsEstudio
 
-## Messages
-message.initialSpawn=§bUse §d/ets:settings §bto configure Epic Tombstones.
-message.player.death=§7Your soul was sealed in §c%2$s§7: §c%1$s§7.
-message.system.death=§7Fell in §c%2$s§7: §c%1$s§7.
-message.teleporting=§eThe soul pearl carries you back...
-message.tomb.protected=§cThis tomb is sealed. It will open in §f%1$s §cminutes.
-message.tomb.cursed=§5A cursed presence stirs around you...
-message.settings.saved=§aSettings saved.
-message.cantTeleport=§7The seal has been broken. §cThis tomb no longer exists.
+## Comando
+command.ets.description=Opens the Epic Tombstones menu
 
-## HUD
-hud.distance=§7Tomb: §f%1$sm §8| §a%2$s min remaining
-hud.unprotected=§7Tomb: §f%1$sm §8| §cunprotected
-hud.otherDim=§7Tomb: §cdifferent dim. §8| §a%1$s min remaining
-hud.unprotected.otherDim=§7Tomb: §cdifferent dim. §8| §cunprotected
+## Bloques
+tile.epic_tombstones:tombstone_1.name=Tombstone
+tile.epic_tombstones:tombstone_2.name=Tombstone
 
-## Form - General
-form.title=Epic Tombstones
-form.section.dropdown=Section
-form.section.system=System Settings
-form.section.player=Personal Settings
-form.section.changelog=Changelog
+## Objetos
+item.epic_tombstones:soul_book=Soul Ledger
+item.epic_tombstones:soul_rod=Soul Rod
+item.epic_tombstones:soul_scythe=Soul Scythe
 
-## Form - System General
-form.annDeath.toggle=Announce deaths in chat
-form.maxTombs.slider=Max. tombs per player
-form.maxTombs.tooltip=Use 0 to allow unlimited tombs.
+## Mensajes: muerte y límite
+message.death.announce.world=§c%s §7fell in §e%s §7(§e%s§7, §e%s§7, §e%s§7)§7, their tomb is waiting.
+message.death.announce.player=§7You died, your tomb is waiting in §e%s §7(§e%s§7, §e%s§7, §e%s§7)§7.
+message.limit.reached.dropNew=§cTomb limit reached, §7no tomb this time, your stuff is lying in §e%s §7(§e%s§7, §e%s§7, §e%s§7)§7, run.
+message.limit.reached.destroyOldest=§7Tomb limit, your oldest tomb in §e%s §7(§e%s§7, §e%s§7, §e%s§7) §7turned to dust with everything inside.
+message.limit.reached.dropOldest=§7Tomb limit, your oldest tomb in §e%s §7(§e%s§7, §e%s§7, §e%s§7) §7burst open and dropped everything.
 
-## Form - Protection
-form.protection.toggle=Enable protection seal
-form.duration.slider=Seal duration
-form.duration.tooltip=Duration in minutes. While the seal is active, only the owner can recover the tomb.
-form.bypass.toggle=Operators can break seals
+## Mensajes: acceso
+message.tomb.protected=§cThis tomb is still protected, §7only its owner can open it for now.
+message.tomb.cursed=§dYou desecrated someone else's tomb, §7the dead are coming for you.
+message.tomb.intruder=§c%s §7is poking at your tomb in §e%s §7(§e%s§7, §e%s§7, §e%s§7)§7.
+message.tomb.protected.break.world=§c%s §7broke the protection on §c%s§7's tomb, the nerve.
+message.tomb.protected.break.player=§c%s §7broke the protection on your tomb.
 
-## Form - Curse
-form.curse.toggle=Enable intruder curse
-form.curseLevel.dropdown=Curse intensity
-form.curseLevel.easy=Weak
-form.curseLevel.normal=Normal
-form.curseLevel.hard=Intense
-form.curseLevel.extreme=Devastating
-form.curseEntity.dropdown=Summon
-form.entity.zombie=Zombie
-form.entity.husk=Husk
-form.entity.skeleton=Skeleton
-form.entity.vex=Vex
-form.curseEffect.dropdown=Effect
-form.effect.slowness=Slowness
-form.effect.weakness=Weakness
-form.effect.blindness=Blindness
-form.effect.darkness=Darkness
-form.effect.poison=Poison
-form.effect.nausea=Nausea
+## Mensajes: recuperar, abrir y saquear
+message.tomb.recovered=§eYou got your stuff back, §7try not to die again.
+message.tomb.looted.world=§c%s §7looted §c%s§7's tomb.
+message.tomb.looted.player=§c%s §7looted your tomb, all of it.
+message.tomb.claimed.owner=§7Experience recovered, the tomb fades in §e%s§7, grab what's left.
+message.tomb.claimed.world=§c%2$s §7opened §c%1$s§7's tomb at §7(§e%3$s§7, §e%4$s§7, §e%5$s§7), it fades in §e%6$s§7.
+message.tomb.claimed.player=§c%s §7opened your tomb at §7(§e%s§7, §e%s§7, §e%s§7)§7, it fades in §e%s§7.
+message.tomb.teleported=§dThe souls guided you to your tomb.
 
-## Form - Personal
-form.itemChance.dropdown=Soul pearl chance
-form.itemChance.none=Disabled
-form.itemChance.low=Low
-form.itemChance.medium=Medium
-form.itemChance.high=High
-form.hud.toggle=Show tomb HUD
-form.locatorbar.toggle=Show on locator bar
+## Marcador de tumba
+hud.marker=§eYour tomb §7%s m
 
-## Form - Changelog
-form.changelog.label=§l§6Changes v1.1.3§r\n\n§l§bNew§r\n§7- Added a new menu to the /ets:settings command.\n§7- Operators can now view and manage all saved tombs from this menu.\n§7- This new section is only available to operators.
+## Texto flotante
+text.tomb.owner=§7Here lies §e%s
+text.tomb.created=§7Died §e%s §7ago
+text.tomb.killedBy=§7Slain by §c%s
+text.tomb.cause.fall=§7Fell from a high place
+text.tomb.cause.fire=§7Went up in flames
+text.tomb.cause.fireTick=§7Burned to a crisp
+text.tomb.cause.lava=§7Tried to swim in lava
+text.tomb.cause.drowning=§7Forgot to breathe
+text.tomb.cause.void=§7Swallowed by the void
+text.tomb.cause.suffocation=§7Suffocated in a wall
+text.tomb.cause.starve=§7Starved to death
+text.tomb.cause.blockExplosion=§7Blown to pieces
+text.tomb.cause.entityExplosion=§7Exploded (with help)
+text.tomb.cause.lightning=§7Struck by lightning
+text.tomb.cause.wither=§7Withered away
+text.tomb.cause.freezing=§7Froze to death
+text.tomb.cause.magic=§7Killed by magic
+text.tomb.cause.projectile=§7Shot down
+text.tomb.cause.unknown=§7Nobody knows how
+text.tomb.protection.left=§dProtected for §e%s
+text.tomb.protection.expired=§cUnprotected
+text.tomb.claimed=§7Opened by §e%s
+text.tomb.deletes=§7Fades in §e%s
+text.tomb.items.has=§eStill has items
+text.tomb.items.empty=§cEmpty
+
+## Menú: general
+form.title=§lEpic Tombstones
+form.news=§l§ev2.0 · Reworked§r\n§7A full rework of the addon.\n\n§l§dNew§r\n§7- §eSoul Rod and Soul Scythe§7, open protected tombs without getting cursed.\n§7- §eSoul Ledger§7, you get one when you respawn, and it opens the tracker.\n§7- Floating text on every tomb, owner, cause of death and time left.\n§7- §eFloating marker§7 that points you to your tomb, only you can see it.\n§7- Saved experience is shown in levels and points.\n§7- At the tomb limit you choose, destroy the oldest, drop its items or skip the new one.\n§7- Alert when someone tries to open your tomb.\n§7- §eAll tombs §7section for operators.\n\n§l§eChanged§r\n§7- Teleport with Low, Medium or High chance.\n§7- Reworked curses, 4 difficulties and 4 types.\n§7- Times now show seconds.\n§7- Tombs only work while their chunk is loaded, less lag.\n§7- No tombs are created when keepInventory is on.\n§7- The command is now §e/ets§7.\n\n§l§cImportant§r\n§7- The Soul Pearl was removed.\n§7- Tombs from older versions are not compatible.
+form.section=Section
+form.section.news=What's new
+form.section.preferences=My preferences
+form.section.tracker=Tracker
+form.section.settings=World settings
+form.section.graves=All tombs
+
+## Menú: mis preferencias
+form.notifyOnIntrusion=Alert me about intruders
+form.notifyOnIntrusion.description.on=You get a message when someone tries to open one of your protected tombs.
+form.notifyOnIntrusion.description.off=You don't get intruder alerts.
+form.teleportTier=Teleport chance
+form.teleportTier.low=Low
+form.teleportTier.medium=Medium
+form.teleportTier.high=High
+form.teleportTier.description.low=30% when you die, needs level 3 and costs 20% of the saved experience.
+form.teleportTier.description.medium=60% when you die, needs level 6 and costs 50% of the saved experience.
+form.teleportTier.description.high=90% when you die, needs level 10 and costs 80% of the saved experience.
+form.hudMode=Tomb indicator
+form.hudMode.description=Where to see which way your tomb is.
+form.hudMode.off=None
+form.hudMode.marker=Floating marker
+form.hudMode.locator=Locator bar
+
+## Menú: rastreador
+form.trackingMode=Track tomb
+form.trackingMode.recent=Most recent
+form.trackingMode.nearest=Nearest
+form.tracker.option=%s ago · %s, %s, %s · %s
+form.tracker.noTombs=You have no tombs, still alive, for now.
+form.tracker.id=ID: %s
+form.tracker.dimension=Dimension: %s
+form.tracker.coordinates=Coordinates: %s, %s, %s
+form.tracker.protection=Protection: %s
+form.tracker.distance=Distance: %s m
+form.tomb.xp=Experience: %s levels and %s points
+form.tracker.teleport=Teleport me (one use)
+
+## Menú: ajustes del mundo
+form.announcementMode=Announcements
+form.announcementMode.description=Who hears about deaths, looting and broken protection.
+form.announcementMode.off=Nobody
+form.announcementMode.player=Owner only
+form.announcementMode.world=Everyone
+form.maxTombsPerPlayer=Tombs per player
+form.maxTombsPerPlayer.unlimited=No limit, die as much as you like.
+form.maxTombsPerPlayer.description=Maximum active tombs each player can have.
+form.onLimitReached=When the limit is reached
+form.onLimitReached.description=What happens when a player dies with the maximum number of tombs.
+form.onLimitReached.destroyOldest=Destroy the oldest (everything is lost)
+form.onLimitReached.dropOldest=Drop the oldest one's items
+form.onLimitReached.dropNew=Skip the new one (items drop)
+form.notifyOnLimitReached=Warn at the limit
+form.notifyOnLimitReached.description=The player gets a message when a tomb is removed or not created because of the limit.
+form.xpRetention=Experience kept (%)
+form.xpRetention.description=How much experience goes into the tomb, the rest is gone.
+form.claimedDuration=Time after opening (min)
+form.claimedDuration.description=Minutes the tomb stays after someone opens it.
+form.teleportMode=Teleport to tomb
+form.teleportMode.off=Off
+form.teleportMode.chance=By chance
+form.teleportMode.always=Always
+form.teleportMode.description.off=Nobody can teleport to their tomb.
+form.teleportMode.description.chance=When you die there's a chance to earn a one-use teleport, each player picks their chance in their preferences.
+form.teleportMode.description.always=You always earn a one-use teleport when you die, it costs 15% of the saved experience.
+form.activateProtection=Protection
+form.activateProtection.description.on=For a while, only the owner can open their tomb.
+form.activateProtection.description.off=Anyone can open any tomb right away.
+form.protectionDurationMinutes=Protection length (min)
+form.protectionDurationMinutes.description=Minutes during which only the owner can open the tomb.
+form.operatorBypassProtection=Operators bypass protection
+form.operatorBypassProtection.description.on=Operators can open protected tombs.
+form.operatorBypassProtection.description.off=Operators wait like everyone else.
+form.activateCurses=Curse
+form.activateCurses.description.on.on=Anyone who tries to open someone else's protected tomb gets cursed and can't open it, once protection ends they can open it, but still get cursed.
+form.activateCurses.description.on.off=No protection, anyone can open other players' tombs, but they get cursed.
+form.activateCurses.description.off.on=Protected tombs only block access, no curse.
+form.activateCurses.description.off.off=No protection, no curse, tombs belong to whoever gets there first.
+form.curseTier=Curse difficulty
+form.curseTier.easy=Easy
+form.curseTier.normal=Normal
+form.curseTier.hard=Hard
+form.curseTier.extreme=Extreme
+form.curseTier.description.easy=2 mobs with leather helmets and sticks. 5 s effect. 7 min between curses.
+form.curseTier.description.normal=4 mobs with copper helmets and wooden or stone weapons. 10 s effect. 5 min between curses.
+form.curseTier.description.hard=6 mobs with iron helmets and copper or iron weapons. 15 s effect. 3 min between curses.
+form.curseTier.description.extreme=8 mobs with diamond helmets and iron or diamond weapons, some with effects. 20 s effect. 1 min between curses.
+form.curseType=Curse type
+form.curseType.reanimated=Reanimated
+form.curseType.mummified=Mummified
+form.curseType.water_condemned=Water Condemned
+form.curseType.swamp_curse=Swamp Curse
+form.curseType.description.reanimated=Zombies and skeletons rise from the ground.
+form.curseType.description.mummified=Husks and parched skeletons.
+form.curseType.description.water_condemned=Drowned and strays.
+form.curseType.description.swamp_curse=Bogged and husks.
+form.curseEffect=Curse effect
+form.curseEffect.description=What the cursed player suffers.
+form.curseEffect.random=Random
+form.curseEffect.weakness=Weakness
+form.curseEffect.slowness=Slowness
+form.curseEffect.poison=Poison
+form.curseEffect.hunger=Hunger
+form.curseEffect.mining_fatigue=Mining Fatigue
+form.curseEffect.nausea=Nausea
+form.operatorBypassCurse=Operators bypass the curse
+form.operatorBypassCurse.description.on=Operators don't get cursed.
+form.operatorBypassCurse.description.off=Operators get cursed too.
+
+## Menú: todas las tumbas
+form.graves.player=Player
+form.graves.tomb=Tomb
+form.graves.noTombs=No tombs in this world, everyone's alive, for now.
+form.graves.teleport=Go to tomb

@@ -1,0 +1,22 @@
+{
+	"format_version": "1.26.60",
+	"minecraft:recipe_shapeless": {
+		"description": {
+			"identifier": "epic_tombstones:soul_rod"
+		},
+		"tags": ["crafting_table"],
+		"ingredients": [{ "item": "minecraft:stick" }, { "item": "minecraft:echo_shard" }],
+		"result": {
+			"item": "epic_tombstones:soul_rod",
+			"count": 1
+		},
+		"unlock": [
+			{
+				"item": "minecraft:stick"
+			},
+			{
+				"item": "minecraft:echo_shard"
+			}
+		]
+	}
+}

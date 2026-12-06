@@ -1,0 +1,15 @@
+{
+	"format_version": "1.26.60",
+	"minecraft:item": {
+		"description": {
+			"identifier": "epic_tombstones:soul_rod",
+			"menu_category": {
+				"category": "items"
+			}
+		},
+		"components": {
+			"minecraft:icon": "epic_tombstones_soul_rod",
+			"minecraft:hand_equipped": true
+		}
+	}
+}

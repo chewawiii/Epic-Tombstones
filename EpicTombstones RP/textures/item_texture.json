@@ -2,8 +2,14 @@
 	"resource_pack_name": "epic_tombstones",
 	"texture_name": "atlas.items",
 	"texture_data": {
-		"soul_pearl": {
-			"textures": "textures/items/soul_pearl.png"
+		"epic_tombstones_soul_rod": {
+			"textures": "textures/items/soul_rod.png"
+		},
+		"epic_tombstones_soul_scythe": {
+			"textures": "textures/items/soul_scythe.png"
+		},
+		"epic_tombstones_soul_book": {
+			"textures": "textures/items/soul_book.png"
 		}
 	}
 }

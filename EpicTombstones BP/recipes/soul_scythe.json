@@ -1,0 +1,30 @@
+{
+	"format_version": "1.26.60",
+	"minecraft:recipe_shaped": {
+		"description": {
+			"identifier": "epic_tombstones:soul_scythe"
+		},
+		"tags": ["crafting_table"],
+		"key": {
+			"a": {
+				"item": "minecraft:amethyst_shard"
+			},
+			"s": {
+				"item": "epic_tombstones:soul_rod"
+			}
+		},
+		"pattern": ["aaa", " s ", "s  "],
+		"result": {
+			"item": "epic_tombstones:soul_scythe",
+			"count": 1
+		},
+		"unlock": [
+			{
+				"item": "minecraft:amethyst_shard"
+			},
+			{
+				"item": "epic_tombstones:soul_rod"
+			}
+		]
+	}
+}

@@ -1,13 +1,13 @@
 {
-	"format_version": "1.26.30",
+	"format_version": "1.26.60",
 	"minecraft:block": {
 		"description": {
-			"identifier": "tombs:tombstone_2",
+			"identifier": "epic_tombstones:tombstone_2",
 			"menu_category": {
 				"category": "construction"
 			},
 			"states": {
-				"tombs:hasItems": [false, true]
+				"epic_tombstones:type": ["none", "xp_only", "gravestone"]
 			},
 			"traits": {
 				"minecraft:placement_direction": {
@@ -17,13 +17,19 @@
 			}
 		},
 		"components": {
+			"minecraft:block_entity": {
+				"container": {
+					"slot_count": 41
+				},
+				"dynamic_properties": true
+			},
 			"minecraft:tags": ["minecraft:is_pickaxe_item_destructible"],
 			"minecraft:geometry": {
 				"identifier": "geometry.tombstone_2"
 			},
 			"minecraft:material_instances": {
 				"*": {
-					"texture": "tombstone_2",
+					"texture": "epicts_tombstone_2",
 					"render_method": "alpha_test"
 				}
 			},
@@ -44,10 +50,12 @@
 				"origin": [-6.5, 0, -1],
 				"size": [13, 16, 3]
 			},
-			"minecraft:collision_box": {
-				"origin": [-6.5, 0, -1],
-				"size": [13, 16, 3]
-			}
+			"minecraft:collision_box": [
+				{
+					"origin": [-6.5, 0, -1],
+					"size": [13, 16, 3]
+				}
+			]
 		},
 		"permutations": [
 			{
@@ -83,8 +91,13 @@
 				}
 			},
 			{
-				"condition": "query.block_state('tombs:hasItems')",
+				"condition": "query.block_state('epic_tombstones:type') != 'none'",
 				"components": {
+					"epic_tombstones:tick": {},
+					"minecraft:tick": {
+						"interval_range": [20, 20],
+						"looping": true
+					},
 					"minecraft:destructible_by_explosion": false,
 					"minecraft:movable": {
 						"movement_type": "immovable"

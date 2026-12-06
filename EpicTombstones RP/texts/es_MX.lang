@@ -1,70 +1,186 @@
+## Pack
+pack.name=Epic Tombstones v2.0 - Resource Pack
+pack.description=Muere tranquilo, tu tumba guarda tus cosas y tu experiencia hasta que vuelvas por ellas, quien quiera robarlas, que se enfrente a la maldición, by SquaredCreations x DungeonsEstudio
+
+## Comando
+command.ets.description=Abre el menú de Epic Tombstones
+
 ## Bloques
-tile.tombs:tombstone_1.name=Lápida
-tile.tombs:tombstone_2.name=Lápida
-item.et:soul_pearl=Perla del alma
+tile.epic_tombstones:tombstone_1.name=Lápida
+tile.epic_tombstones:tombstone_2.name=Lápida
 
-## Mensajes
-message.initialSpawn=§bUsa §d/ets:settings §bpara configurar Epic Tombstones.
-message.player.death=§7Tu alma quedó sellada en §c%2$s§7: §c%1$s§7.
-message.system.death=§7Ha caído en §c%2$s§7: §c%1$s§7.
-message.teleporting=§eLa perla del alma te transporta de vuelta...
-message.tomb.protected=§cEsta tumba está sellada. Se abrirá en §f%1$s §cminutos.
-message.tomb.cursed=§5Una presencia maldita despierta a tu alrededor...
-message.settings.saved=§aAjustes guardados.
-message.cantTeleport=§7El sello se ha roto. §cEsta tumba ya no existe.
+## Objetos
+item.epic_tombstones:soul_book=Registro de almas
+item.epic_tombstones:soul_rod=Vara del alma
+item.epic_tombstones:soul_scythe=Guadaña del alma
 
-## HUD
-hud.distance=§7Tumba: §f%1$sm §8| §a%2$s min restantes
-hud.unprotected=§7Tumba: §f%1$sm §8| §cdesprotegida
-hud.otherDim=§7Tumba: §cdim. diferente §8| §a%1$s min restantes
-hud.unprotected.otherDim=§7Tumba: §cdim. diferente §8| §cdesprotegida
+## Mensajes: muerte y límite
+message.death.announce.world=§c%s §7cayó en §e%s §7(§e%s§7, §e%s§7, §e%s§7)§7, su tumba lo espera.
+message.death.announce.player=§7Moriste, tu tumba te espera en §e%s §7(§e%s§7, §e%s§7, §e%s§7)§7.
+message.limit.reached.dropNew=§cLímite de tumbas alcanzado, §7no hubo tumba esta vez, tus cosas están tiradas en §e%s §7(§e%s§7, §e%s§7, §e%s§7)§7, corre.
+message.limit.reached.destroyOldest=§7Límite de tumbas, tu tumba más vieja en §e%s §7(§e%s§7, §e%s§7, §e%s§7) §7se hizo polvo con todo lo que tenía.
+message.limit.reached.dropOldest=§7Límite de tumbas, tu tumba más vieja en §e%s §7(§e%s§7, §e%s§7, §e%s§7) §7se abrió y soltó todo en el suelo.
 
-## Form - General
-form.title=Epic Tombstones
-form.section.dropdown=Sección
-form.section.system=Ajustes del sistema
-form.section.player=Ajustes personales
-form.section.changelog=Novedades
+## Mensajes: acceso
+message.tomb.protected=§cEsta tumba sigue protegida, §7solo su dueño puede abrirla por ahora.
+message.tomb.cursed=§dProfanaste una tumba ajena, §7los muertos vienen por ti.
+message.tomb.intruder=§c%s §7está husmeando tu tumba en §e%s §7(§e%s§7, §e%s§7, §e%s§7)§7.
+message.tomb.protected.break.world=§c%s §7rompió la protección de la tumba de §c%s§7, qué descaro.
+message.tomb.protected.break.player=§c%s §7rompió la protección de tu tumba.
 
-## Form - Sistema general
-form.annDeath.toggle=Anunciar muertes en el chat
-form.maxTombs.slider=Máx. tumbas por jugador
-form.maxTombs.tooltip=Usa 0 para permitir tumbas ilimitadas.
+## Mensajes: recuperar, abrir y saquear
+message.tomb.recovered=§eRecuperaste tus cosas, §7intenta no morir otra vez.
+message.tomb.looted.world=§c%s §7saqueó la tumba de §c%s§7.
+message.tomb.looted.player=§c%s §7saqueó tu tumba, se llevó todo.
+message.tomb.claimed.owner=§7Recuperaste tu experiencia, la tumba se desvanece en §e%s§7, saca lo que falte.
+message.tomb.claimed.world=§c%2$s §7abrió la tumba de §c%1$s §7en §7(§e%3$s§7, §e%4$s§7, §e%5$s§7), se desvanece en §e%6$s§7.
+message.tomb.claimed.player=§c%s §7abrió tu tumba en §7(§e%s§7, §e%s§7, §e%s§7)§7, se desvanece en §e%s§7.
+message.tomb.teleported=§dLas almas te guiaron hasta tu tumba.
 
-## Form - Protección
-form.protection.toggle=Activar sello de protección
-form.duration.slider=Duración del sello
-form.duration.tooltip=Duración en minutos. Mientras el sello esté activo, solo el dueño puede recuperar la tumba.
-form.bypass.toggle=Operadores pueden romper sellos
+## Marcador de tumba
+hud.marker=§eTu tumba §7%s m
 
-## Form - Maldición
-form.curse.toggle=Activar maldición de intrusos
-form.curseLevel.dropdown=Intensidad de la maldición
-form.curseLevel.easy=Débil
-form.curseLevel.normal=Normal
-form.curseLevel.hard=Intensa
-form.curseLevel.extreme=Devastadora
-form.curseEntity.dropdown=Invocación
-form.entity.zombie=Zombie
-form.entity.husk=Disecado
-form.entity.skeleton=Esqueleto
-form.entity.vex=Vex
-form.curseEffect.dropdown=Efecto
-form.effect.slowness=Lentitud
-form.effect.weakness=Debilidad
-form.effect.blindness=Ceguera
-form.effect.darkness=Oscuridad
-form.effect.poison=Veneno
-form.effect.nausea=Náusea
+## Texto flotante
+text.tomb.owner=§7Aquí yace §e%s
+text.tomb.created=§7Murió hace §e%s
+text.tomb.killedBy=§7Lo mató §c%s
+text.tomb.cause.fall=§7Cayó desde muy alto
+text.tomb.cause.fire=§7Murió entre llamas
+text.tomb.cause.fireTick=§7Ardió hasta el final
+text.tomb.cause.lava=§7Intentó nadar en lava
+text.tomb.cause.drowning=§7Olvidó respirar
+text.tomb.cause.void=§7Se lo tragó el vacío
+text.tomb.cause.suffocation=§7Murió atrapado en un muro
+text.tomb.cause.starve=§7Murió de hambre
+text.tomb.cause.blockExplosion=§7Voló en pedazos
+text.tomb.cause.entityExplosion=§7Explotó (con ayuda)
+text.tomb.cause.lightning=§7Lo partió un rayo
+text.tomb.cause.wither=§7Se marchitó
+text.tomb.cause.freezing=§7Murió congelado
+text.tomb.cause.magic=§7Lo mató la magia
+text.tomb.cause.projectile=§7Murió de un disparo
+text.tomb.cause.unknown=§7Nadie sabe cómo murió
+text.tomb.protection.left=§dProtegida por §e%s
+text.tomb.protection.expired=§cSin protección
+text.tomb.claimed=§7Abierta por §e%s
+text.tomb.deletes=§7Se desvanece en §e%s
+text.tomb.items.has=§eTodavía tiene objetos
+text.tomb.items.empty=§cVacía
 
-## Form - Personal
-form.itemChance.dropdown=Probabilidad de perla del alma
-form.itemChance.none=Desactivado
-form.itemChance.low=Baja
-form.itemChance.medium=Media
-form.itemChance.high=Alta
-form.hud.toggle=Mostrar HUD de tumba
-form.locatorbar.toggle=Mostrar en la barra de localización
+## Menú: general
+form.title=§lEpic Tombstones
+form.news=§l§ev2.0 · Reworked§r\n§7Rework completo del addon.\n\n§l§dNuevo§r\n§7- §eVara y Guadaña del alma§7, abren tumbas protegidas sin recibir la maldición.\n§7- §eRegistro de almas§7, llega al reaparecer y abre el rastreador.\n§7- Texto flotante en cada tumba, dueño, causa de muerte y tiempo restante.\n§7- §eMarcador flotante§7 que te guía a tu tumba, solo tú lo ves.\n§7- La experiencia guardada se muestra en niveles y puntos.\n§7- Al llegar al límite eliges, destruir la más vieja, soltar su contenido o no crear la nueva.\n§7- Aviso cuando alguien intenta abrir tu tumba.\n§7- Sección §eTodas las tumbas §7para operadores.\n\n§l§eCambios§r\n§7- Teletransporte con probabilidad Baja, Media o Alta.\n§7- Maldiciones rehechas, 4 dificultades y 4 tipos.\n§7- Los tiempos muestran segundos.\n§7- Las tumbas solo trabajan con su chunk cargado, menos lag.\n§7- Con keepInventory activo no se crean tumbas.\n§7- El comando ahora es §e/ets§7.\n\n§l§cImportante§r\n§7- Se eliminó la Perla del alma.\n§7- Las tumbas de versiones anteriores no son compatibles.
+form.section=Sección
+form.section.news=Novedades
+form.section.preferences=Mis preferencias
+form.section.tracker=Rastreador
+form.section.settings=Ajustes del mundo
+form.section.graves=Todas las tumbas
 
-## Form - Changelog
-form.changelog.label=§l§6Cambios v1.1.3§r\n\n§l§bNuevo§r\n§7- Se agregó un nuevo menú al comando /ets:settings.\n§7- Los operadores ahora pueden ver y administrar todas las tumbas guardadas desde este menú.\n§7- Esta nueva sección es exclusiva para operadores.
+## Menú: mis preferencias
+form.notifyOnIntrusion=Avisarme de intrusos
+form.notifyOnIntrusion.description.on=Recibes un mensaje cuando alguien intenta abrir una de tus tumbas protegidas.
+form.notifyOnIntrusion.description.off=No recibes avisos de intrusos.
+form.teleportTier=Probabilidad de teletransporte
+form.teleportTier.low=Baja
+form.teleportTier.medium=Media
+form.teleportTier.high=Alta
+form.teleportTier.description.low=30% al morir, necesitas nivel 3 y cuesta el 20% de la experiencia guardada.
+form.teleportTier.description.medium=60% al morir, necesitas nivel 6 y cuesta el 50% de la experiencia guardada.
+form.teleportTier.description.high=90% al morir, necesitas nivel 10 y cuesta el 80% de la experiencia guardada.
+form.hudMode=Indicador de tumba
+form.hudMode.description=Dónde ver hacia dónde queda tu tumba.
+form.hudMode.off=Ninguno
+form.hudMode.marker=Marcador flotante
+form.hudMode.locator=Barra de localización
+
+## Menú: rastreador
+form.trackingMode=Seguir tumba
+form.trackingMode.recent=La más reciente
+form.trackingMode.nearest=La más cercana
+form.tracker.option=Hace %s · %s, %s, %s · %s
+form.tracker.noTombs=No tienes tumbas, sigues vivo, por ahora.
+form.tracker.id=ID: %s
+form.tracker.dimension=Dimensión: %s
+form.tracker.coordinates=Coordenadas: %s, %s, %s
+form.tracker.protection=Protección: %s
+form.tracker.distance=Distancia: %s m
+form.tomb.xp=Experiencia: %s niveles y %s puntos
+form.tracker.teleport=Teletransportarme (un solo uso)
+
+## Menú: ajustes del mundo
+form.announcementMode=Anuncios
+form.announcementMode.description=Quién se entera de muertes, saqueos y protecciones rotas.
+form.announcementMode.off=Nadie
+form.announcementMode.player=Solo el dueño
+form.announcementMode.world=Todos
+form.maxTombsPerPlayer=Tumbas por jugador
+form.maxTombsPerPlayer.unlimited=Sin límite, muere cuantas veces quieras.
+form.maxTombsPerPlayer.description=Máximo de tumbas activas que puede tener cada jugador.
+form.onLimitReached=Al llegar al límite
+form.onLimitReached.description=Qué pasa cuando un jugador muere con el máximo de tumbas.
+form.onLimitReached.destroyOldest=Destruir la más vieja (se pierde todo)
+form.onLimitReached.dropOldest=Soltar el contenido de la más vieja
+form.onLimitReached.dropNew=No crear la nueva (todo al suelo)
+form.notifyOnLimitReached=Avisar al llegar al límite
+form.notifyOnLimitReached.description=El jugador recibe un mensaje cuando una tumba se borra o no se crea por el límite.
+form.xpRetention=Experiencia que se guarda (%)
+form.xpRetention.description=Cuánta experiencia termina en la tumba, el resto se pierde.
+form.claimedDuration=Duración tras abrirla (min)
+form.claimedDuration.description=Minutos que la tumba sigue en pie después de que alguien la abre.
+form.teleportMode=Teletransporte a la tumba
+form.teleportMode.off=Desactivado
+form.teleportMode.chance=Con probabilidad
+form.teleportMode.always=Siempre
+form.teleportMode.description.off=Nadie puede teletransportarse a su tumba.
+form.teleportMode.description.chance=Al morir hay una probabilidad de ganar un teletransporte de un solo uso, cada jugador elige la suya en sus preferencias.
+form.teleportMode.description.always=Al morir siempre ganas un teletransporte de un solo uso, cuesta el 15% de la experiencia guardada.
+form.activateProtection=Protección
+form.activateProtection.description.on=Durante un tiempo, solo el dueño puede abrir su tumba.
+form.activateProtection.description.off=Cualquiera puede abrir cualquier tumba desde el principio.
+form.protectionDurationMinutes=Duración de la protección (min)
+form.protectionDurationMinutes.description=Minutos en que solo el dueño puede abrir la tumba.
+form.operatorBypassProtection=Operadores ignoran la protección
+form.operatorBypassProtection.description.on=Los operadores pueden abrir tumbas protegidas.
+form.operatorBypassProtection.description.off=Los operadores esperan como todos.
+form.activateCurses=Maldición
+form.activateCurses.description.on.on=Quien intente abrir una tumba protegida ajena recibe la maldición y no puede abrirla, cuando acaba la protección puede abrirla, pero igual lo maldicen.
+form.activateCurses.description.on.off=Sin protección, cualquiera puede abrir tumbas ajenas, pero se lleva la maldición.
+form.activateCurses.description.off.on=Las tumbas protegidas solo bloquean el acceso, sin maldición.
+form.activateCurses.description.off.off=Ni protección ni maldición, las tumbas son de quien llegue primero.
+form.curseTier=Dificultad de la maldición
+form.curseTier.easy=Fácil
+form.curseTier.normal=Normal
+form.curseTier.hard=Difícil
+form.curseTier.extreme=Extrema
+form.curseTier.description.easy=2 mobs con casco de cuero y palos, efecto de 5 s, espera de 7 min entre maldiciones.
+form.curseTier.description.normal=4 mobs con casco de cobre y armas de madera o piedra, efecto de 10 s, espera de 5 min.
+form.curseTier.description.hard=6 mobs con casco de hierro y armas de cobre o hierro, efecto de 15 s, espera de 3 min.
+form.curseTier.description.extreme=8 mobs con casco de diamante y armas de hierro o diamante, algunos con efectos, efecto de 20 s, espera de 1 min.
+form.curseType=Tipo de maldición
+form.curseType.reanimated=Reanimados
+form.curseType.mummified=Momificados
+form.curseType.water_condemned=Condenados del agua
+form.curseType.swamp_curse=Maldición del pantano
+form.curseType.description.reanimated=Zombis y esqueletos salen de la tierra.
+form.curseType.description.mummified=Zombis del desierto y esqueletos resecos.
+form.curseType.description.water_condemned=Ahogados y esqueletos helados.
+form.curseType.description.swamp_curse=Esqueletos del pantano y zombis del desierto.
+form.curseEffect=Efecto de la maldición
+form.curseEffect.description=Lo que sufre quien recibe la maldición.
+form.curseEffect.random=Aleatorio
+form.curseEffect.weakness=Debilidad
+form.curseEffect.slowness=Lentitud
+form.curseEffect.poison=Veneno
+form.curseEffect.hunger=Hambre
+form.curseEffect.mining_fatigue=Fatiga minera
+form.curseEffect.nausea=Náusea
+form.operatorBypassCurse=Operadores ignoran la maldición
+form.operatorBypassCurse.description.on=Los operadores no reciben la maldición.
+form.operatorBypassCurse.description.off=Los operadores también la reciben.
+
+## Menú: todas las tumbas
+form.graves.player=Jugador
+form.graves.tomb=Tumba
+form.graves.noTombs=No hay tumbas en el mundo, todos siguen vivos, de momento.
+form.graves.teleport=Ir a la tumba
